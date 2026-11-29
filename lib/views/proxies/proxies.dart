@@ -31,7 +31,6 @@ class _ProxiesViewState extends ConsumerState<ProxiesView> {
   // group or its delay test leaves the page alone.
   late final _tabView = ProxiesTabView(key: _proxiesTabKey);
   bool _isTab = false;
-  ProbeMethod _probeMethod = ProbeMethod.tcp;
 
   void _updateStyle(
     ProxiesStyleProps Function(ProxiesStyleProps state) update,
@@ -108,9 +107,10 @@ class _ProxiesViewState extends ConsumerState<ProxiesView> {
         glyph: AppGlyphs.link,
         label: appLocalizations.connectivityTest,
         options: ProbeMethod.values,
-        value: _probeMethod,
+        value: ref.watch(proxyProbeMethodProvider),
         textOf: (method) => method.label,
-        onSelected: (method) => setState(() => _probeMethod = method),
+        onSelected: (method) =>
+            ref.read(proxyProbeMethodProvider.notifier).update(method),
       ),
       PopupMenuItem(
         glyph: AppGlyphs.eyeOff,
@@ -144,7 +144,9 @@ class _ProxiesViewState extends ConsumerState<ProxiesView> {
 
   /// The bolt times the groups in view with whichever method the menu picked.
   void _runDelayTest() {
-    _proxiesTabKey.currentState?.delayTestWith(_probeMethod);
+    _proxiesTabKey.currentState?.delayTestWith(
+      ref.read(proxyProbeMethodProvider),
+    );
   }
 
   @override

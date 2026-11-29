@@ -639,7 +639,10 @@ class ListHeader extends ConsumerWidget {
               onDelayTest: () {
                 ref
                     .read(proxiesActionProvider.notifier)
-                    .delayTestPageGroup(groupName);
+                    .delayTestPageGroup(
+                      groupName,
+                      method: ref.read(proxyProbeMethodProvider),
+                    );
               },
               onToggle: () {
                 onChange(groupName);

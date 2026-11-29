@@ -273,3 +273,13 @@ String? selectedProxyName(Ref ref, String groupName) {
   );
   return (isProxies: isProxies, sortNum: sortNum, sortType: sortType);
 }
+
+/// How the bolt times the proxies: a tcp dial to the node itself, or the core
+/// url test behind the configured test link.
+@riverpod
+class ProxyProbeMethod extends _$ProxyProbeMethod {
+  @override
+  ProbeMethod build() => ProbeMethod.tcp;
+
+  void update(ProbeMethod value) => state = value;
+}
